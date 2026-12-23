@@ -8,7 +8,7 @@
 <button id="inst" hidden style="margin-bottom:12px">📲 앱 설치하기</button>
 <div id="page" hidden>
 <h1 class="staff"><span class="shop"></span> · 직원 화면</h1><h1 class="scanner"><span class="shop"></span> · 계산대 스캐너</h1>
-<div class="row mode staff"><button id="m_sell">계산</button><button id="m_who" class="off">회원 찾기</button><button id="m_read" class="off">제품 등록</button></div>
+<div class="row mode staff"><button id="m_sell">계산</button><button id="m_who" class="off">회원 찾기</button><button id="m_read" class="off">🔒 제품 등록</button></div>
 <div class="card" id="who" hidden>손님 전화번호 뒷 4자리
 <div class="row"><input id="tail" inputmode="numeric" maxlength="4" placeholder="예) 1234"><button id="find">찾기</button></div><div id="people"></div></div>
 <div class="card" id="scan"><div id="eye" hidden><video id="v" playsinline muted></video><i></i></div>
@@ -17,9 +17,11 @@
 <div class="staff" style="margin-top:12px">안 읽히면 숫자를 직접 넣으세요</div>
 <div class="row staff"><input id="typed" inputmode="numeric" placeholder="바코드 숫자"><button id="go">확인</button></div></div>
 <div id="msg" role="status"></div>
-<div class="card" id="form" hidden><b id="ftitle"></b><br><small>바코드 <span id="code"></span></small>
-<input id="name" placeholder="제품 이름"><input id="price" inputmode="numeric" placeholder="판매가(원)">
-<select id="cat"><option value="">카테고리 (안 고르면 자동)</option></select><button id="save"></button><button id="skip" class="light">취소</button></div>
+<div class="card" id="form" hidden><b id="ftitle"></b><p><b>① 바코드</b> ✅ <span id="code"></span></p>
+<p><b>② 제품 앞면 사진</b> — 찍으면 이름이 저절로 들어가요</p><label class="shot" id="nshot">📷 제품 앞면 찍기<input id="front" type="file" accept="image/*" capture="environment" hidden></label>
+<div id="nsay" role="status"></div><input id="name" placeholder="제품 이름 (직접 넣어도 돼요)">
+<p><b>③ 원가와 판매가</b></p><input id="cost" inputmode="numeric" placeholder="원가(원) — 모르면 비워 두세요"><input id="price" inputmode="numeric" placeholder="판매가(원)">
+<select id="cat"><option value="">카테고리 — 이름 보고 자동으로 정해요</option></select><button id="save"></button><button id="skip" class="light">취소</button></div>
 <div class="card" id="cart" hidden><b>계산대에 담긴 물건</b><div id="lines"></div><div class="sum"><span id="cnt"></span><span id="sum"></span></div>
 <small>할인·적립금·결제는 PC 계산대에서 마무리해 주세요.</small></div>
 <a href="#" id="boss" class="go light staff" style="margin-top:26px">🔑 관리자로 들어가기<br><small style="font-weight:400">매출·주문·회원·결산 (비밀번호)</small></a>
