@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- © 2026 직구하라 (jikguhara). All rights reserved. 무단 복제·배포·수정·재판매 금지. --><html lang="ko"><head><meta name="copyright" content="© 2026 직구하라 (jikguhara). All rights reserved. 무단 복제·배포·수정·재판매 금지."><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: mediastream:; connect-src 'self' http:; manifest-src 'self'; worker-src 'self'; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
+<title>공구하라 매장</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b6b60">
+<style>:root{--c:#0b6b60}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:sans-serif;background:#f4f6fa;color:#15213d;padding:16px;font-size:17px;word-break:keep-all;-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;user-select:text}h1{font-size:22px;margin:4px 0 14px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}button,.shot,.go{display:block;width:100%;border:0;border-radius:12px;background:var(--c);color:#fff;font-size:19px;font-weight:700;padding:16px;text-align:center;text-decoration:none}.light{background:#fff;color:var(--c);border:2px solid var(--c);margin-top:10px}input,select{width:100%;font-size:18px;padding:12px;border:1px solid #c9d2e0;border-radius:10px;margin:6px 0 10px;background:#fff}.row{display:flex;gap:8px}.row button{width:30%;padding:10px;margin:6px 0 10px;font-size:16px}.mode button{width:33.4%;padding:14px 4px}.mode button.off{background:#cfd9e6;color:#15213d}#msg{font-weight:700;padding:4px 2px;min-height:28px}#eye{position:relative;margin-bottom:10px}#eye video{width:100%;height:44vh;object-fit:cover;border-radius:12px;background:#000;display:block}#eye i{position:absolute;left:8%;right:8%;top:30%;height:40%;border:3px solid #ffd54a;border-radius:12px}.line{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid #e4e9f1}.line div{flex:1;min-width:0}.line small{color:#56627a}.line button{width:44px;height:44px;padding:0;font-size:22px;flex:none}.line input{width:56px;height:44px;margin:0;padding:4px;text-align:center;flex:none}.line .x{background:#b3261e}.only .staff,body:not(.only) .scanner{display:none}.sum{display:flex;justify-content:space-between;font-size:21px;font-weight:800;padding-top:12px}#boxed{position:fixed;inset:0;background:#f4f6fa;z-index:9}#boxed iframe{border:0;width:100%;height:100%;display:block}#hello p{line-height:1.6}</style></head><body>
+<div id="hello" class="card"><h1>공구하라 매장</h1><p id="hmsg">매장 PC에 잇는 중이에요…</p><button id="retry" hidden>다시 연결</button><a id="old" class="go light" hidden>설치 없이 열기</a></div>
+<button id="inst" hidden style="margin-bottom:12px">📲 앱 설치하기</button>
+<div id="page" hidden>
+<h1 class="staff"><span class="shop"></span> · 직원 화면</h1><h1 class="scanner"><span class="shop"></span> · 계산대 스캐너</h1>
+<div class="row mode staff"><button id="m_sell">계산</button><button id="m_who" class="off">회원 찾기</button><button id="m_read" class="off">제품 등록</button></div>
+<div class="card" id="who" hidden>손님 전화번호 뒷 4자리
+<div class="row"><input id="tail" inputmode="numeric" maxlength="4" placeholder="예) 1234"><button id="find">찾기</button></div><div id="people"></div></div>
+<div class="card" id="scan"><div id="eye" hidden><video id="v" playsinline muted></video><i></i></div>
+<button id="live">📹 카메라 켜 두고 계속 비추기</button>
+<label class="shot light">📷 한 장씩 찍기<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+<div class="staff" style="margin-top:12px">안 읽히면 숫자를 직접 넣으세요</div>
+<div class="row staff"><input id="typed" inputmode="numeric" placeholder="바코드 숫자"><button id="go">확인</button></div></div>
+<div id="msg" role="status"></div>
+<div class="card" id="form" hidden><b id="ftitle"></b><br><small>바코드 <span id="code"></span></small>
+<input id="name" placeholder="제품 이름"><input id="price" inputmode="numeric" placeholder="판매가(원)">
+<select id="cat"><option value="">카테고리 (안 고르면 자동)</option></select><button id="save"></button><button id="skip" class="light">취소</button></div>
+<div class="card" id="cart" hidden><b>계산대에 담긴 물건</b><div id="lines"></div><div class="sum"><span id="cnt"></span><span id="sum"></span></div>
+<small>할인·적립금·결제는 PC 계산대에서 마무리해 주세요.</small></div>
+<a href="#" id="boss" class="go light staff" style="margin-top:26px">🔑 관리자로 들어가기<br><small style="font-weight:400">매출·주문·회원·결산 (비밀번호)</small></a>
+</div>
+<div id="boxed" hidden><iframe id="fr" sandbox="allow-same-origin allow-forms" title="관리자 화면"></iframe></div>
+<script src="app.js"></script></body></html>
